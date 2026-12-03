@@ -1,0 +1,188 @@
+{
+  "typescriptVersion": "5.9.3",
+  "filesAnalyzed": 35,
+  "imagesInspected": 36,
+  "imageWarningBytes": 358400,
+  "findings": [
+    {
+      "rule": "lookup-in-loop",
+      "file": "backend/mcp.ts",
+      "line": 30,
+      "detail": "rooms.find"
+    },
+    {
+      "rule": "lookup-in-loop",
+      "file": "backend/mcp.ts",
+      "line": 55,
+      "detail": "products.filter"
+    },
+    {
+      "rule": "lookup-in-loop",
+      "file": "backend/mcp.ts",
+      "line": 86,
+      "detail": "products.filter"
+    },
+    {
+      "rule": "lookup-in-loop",
+      "file": "backend/mcp.ts",
+      "line": 102,
+      "detail": "product.sdgs.includes"
+    },
+    {
+      "rule": "lookup-in-loop",
+      "file": "backend/mcp.ts",
+      "line": 103,
+      "detail": "text.includes"
+    },
+    {
+      "rule": "lookup-in-loop",
+      "file": "backend/mcp.ts",
+      "line": 134,
+      "detail": "product.sdgs.includes"
+    },
+    {
+      "rule": "lookup-in-loop",
+      "file": "backend/mcp.ts",
+      "line": 140,
+      "detail": "product.timeline.filter"
+    },
+    {
+      "rule": "lookup-in-loop",
+      "file": "backend/mcp.ts",
+      "line": 141,
+      "detail": "entry.sdgs.includes"
+    },
+    {
+      "rule": "lookup-in-loop",
+      "file": "backend/mcp.ts",
+      "line": 163,
+      "detail": "products.filter"
+    },
+    {
+      "rule": "repeated-traversal",
+      "file": "backend/static.ts",
+      "line": 30,
+      "detail": "entries.find"
+    },
+    {
+      "rule": "react-effect",
+      "file": "src/App.tsx",
+      "line": 24,
+      "detail": "Mise à jour possible depuis un effet. Mesurer les rendus."
+    },
+    {
+      "rule": "react-effect",
+      "file": "src/components/Eco.tsx",
+      "line": 31,
+      "detail": "Mise à jour possible depuis un effet. Mesurer les rendus."
+    },
+    {
+      "rule": "lifecycle",
+      "file": "src/components/Eco.tsx",
+      "line": 48,
+      "detail": "setTimeout sans nettoyage associé visible dans ce fichier."
+    },
+    {
+      "rule": "lookup-in-loop",
+      "file": "src/lib/city.ts",
+      "line": 14,
+      "detail": "selected.includes"
+    },
+    {
+      "rule": "lookup-in-loop",
+      "file": "src/pages/Games.tsx",
+      "line": 31,
+      "detail": "selected.includes"
+    },
+    {
+      "rule": "lookup-in-loop",
+      "file": "src/pages/Games.tsx",
+      "line": 32,
+      "detail": "selected.filter"
+    },
+    {
+      "rule": "lookup-in-loop",
+      "file": "src/pages/Museum.tsx",
+      "line": 13,
+      "detail": "products.filter"
+    },
+    {
+      "rule": "react-effect",
+      "file": "src/pages/Museum.tsx",
+      "line": 52,
+      "detail": "Mise à jour possible depuis un effet. Mesurer les rendus."
+    },
+    {
+      "rule": "lookup-in-loop",
+      "file": "src/pages/Museum.tsx",
+      "line": 79,
+      "detail": "['ArrowLeft', 'ArrowRight'].includes"
+    },
+    {
+      "rule": "lookup-in-loop",
+      "file": "src/pages/Museum.tsx",
+      "line": 81,
+      "detail": "years.indexOf"
+    },
+    {
+      "rule": "lookup-in-loop",
+      "file": "src/pages/Museum.tsx",
+      "line": 112,
+      "detail": "product.timeline.find"
+    },
+    {
+      "rule": "lookup-in-loop",
+      "file": "src/pages/Museum.tsx",
+      "line": 112,
+      "detail": "product.timeline.find"
+    },
+    {
+      "rule": "repeated-traversal",
+      "file": "src/pages/Museum.tsx",
+      "line": 112,
+      "detail": "product.timeline.find"
+    },
+    {
+      "rule": "repeated-traversal",
+      "file": "src/pages/Other.tsx",
+      "line": 21,
+      "detail": "passport.rewards.filter"
+    },
+    {
+      "rule": "lookup-in-loop",
+      "file": "src/pages/Other.tsx",
+      "line": 36,
+      "detail": "fragments.includes"
+    },
+    {
+      "rule": "lookup-in-loop",
+      "file": "src/pages/Other.tsx",
+      "line": 48,
+      "detail": "product.timeline.find"
+    },
+    {
+      "rule": "lookup-in-loop",
+      "file": "src/pages/Other.tsx",
+      "line": 94,
+      "detail": "title.toLocaleLowerCase('fr').includes"
+    },
+    {
+      "rule": "lookup-in-loop",
+      "file": "src/pages/Product.tsx",
+      "line": 60,
+      "detail": "goals.find"
+    },
+    {
+      "rule": "react-effect",
+      "file": "src/state.tsx",
+      "line": 12,
+      "detail": "Mise à jour possible depuis un effet. Mesurer les rendus."
+    },
+    {
+      "rule": "react-effect",
+      "file": "src/state.tsx",
+      "line": 12,
+      "detail": "Mise à jour possible depuis un effet. Mesurer les rendus."
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "measuredAt": "2026-12-03T18:51:34.346Z",
+  "runtime": {
+    "node": "v26.14.0",
+    "platform": "win32",
+    "arch": "x64",
+    "release": "10.0.26200",
+    "cpu": "AMD Ryzen 7 5800H with Radeon Graphics         "
+  },
+  "workload": {
+    "products": 18,
+    "years": [
+      2006,
+      2016,
+      2026,
+      2036,
+      2046
+    ],
+    "comparisonsPerRound": 450,
+    "warmupRounds": 300,
+    "measuredRounds": 20000,
+    "comparisonsPerSample": 9000000,
+    "sampleCount": 9,
+    "order": "Ordre des variantes alterné à chaque paire d’échantillons"
+  },
+  "before": {
+    "yearReadsPerRound": 2700,
+    "elapsedMs": {
+      "min": 150.66980000000012,
+      "median": 158.5589,
+      "max": 165.73519999999985
+    },
+    "cpuMs": {
+      "min": 156,
+      "median": 156,
+      "max": 172
+    },
+    "samples": [
+      {
+        "elapsedMs": 159.69920000000002,
+        "cpuMs": 172,
+        "checksum": 36468000000
+      },
+      {
+        "elapsedMs": 158.5589,
+        "cpuMs": 156,
+        "checksum": 36468000000
+      },
+      {
+        "elapsedMs": 161.85929999999996,
+        "cpuMs": 172,
+        "checksum": 36468000000
+      },
+      {
+        "elapsedMs": 163.05829999999992,
+        "cpuMs": 172,
+        "checksum": 36468000000
+      },
+      {
+        "elapsedMs": 165.73519999999985,
+        "cpuMs": 156,
+        "checksum": 36468000000
+      },
+      {
+        "elapsedMs": 155.54659999999967,
+        "cpuMs": 156,
+        "checksum": 36468000000
+      },
+      {
+        "elapsedMs": 155.0617000000002,
+        "cpuMs": 156,
+        "checksum": 36468000000
+      },
+      {
+        "elapsedMs": 153.17280000000028,
+        "cpuMs": 156,
+        "checksum": 36468000000
+      },
+      {
+        "elapsedMs": 150.66980000000012,
+        "cpuMs": 157,
+        "checksum": 36468000000
+      }
+    ]
+  },
+  "after": {
+    "yearReadsPerRound": 1710,
+    "elapsedMs": {
+      "min": 137.5891999999999,
+      "median": 143.2104999999999,
+      "max": 205.26630000000023
+    },
+    "cpuMs": {
+      "min": 125,
+      "median": 141,
+      "max": 186
+    },
+    "samples": [
+      {
+        "elapsedMs": 150.2654,
+        "cpuMs": 141,
+        "checksum": 36468000000
+      },
+      {
+        "elapsedMs": 140.9597,
+        "cpuMs": 125,
+        "checksum": 36468000000
+      },
+      {
+        "elapsedMs": 143.2104999999999,
+        "cpuMs": 141,
+        "checksum": 36468000000
+      },
+      {
+        "elapsedMs": 144.9378999999999,
+        "cpuMs": 140,
+        "checksum": 36468000000
+      },
+      {
+        "elapsedMs": 148.5231000000001,
+        "cpuMs": 156,
+        "checksum": 36468000000
+      },
+      {
+        "elapsedMs": 139.18749999999977,
+        "cpuMs": 141,
+        "checksum": 36468000000
+      },
+      {
+        "elapsedMs": 139.98230000000012,
+        "cpuMs": 125,
+        "checksum": 36468000000
+      },
+      {
+        "elapsedMs": 137.5891999999999,
+        "cpuMs": 141,
+        "checksum": 36468000000
+      },
+      {
+        "elapsedMs": 205.26630000000023,
+        "cpuMs": 186,
+        "checksum": 36468000000
+      }
+    ]
+  }
+}

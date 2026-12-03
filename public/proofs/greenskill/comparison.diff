@@ -1,0 +1,31 @@
+diff --git a/reports/greenskill/eraCompare.before.ts b/src/lib/eraCompare.ts
+index ace6c1d..73d7b4a 100644
+--- a/reports/greenskill/eraCompare.before.ts
++++ b/src/lib/eraCompare.ts
+@@ -5,7 +5,23 @@ export function compareEras(
+   initial: Year,
+   comparison: Year,
+ ): readonly [TimelineEntry, TimelineEntry] | undefined {
+-  const first = product.timeline.find((entry) => entry.year === initial);
+-  const second = product.timeline.find((entry) => entry.year === comparison);
+-  return first && second ? [first, second] : undefined;
++  const { timeline } = product;
++
++  for (let index = 0; index < timeline.length; index += 1) {
++    const entry = timeline[index];
++    const year = entry.year;
++    if (year !== initial && year !== comparison) continue;
++    if (initial === comparison) return [entry, entry];
++
++    const initialFound = year === initial;
++    const remaining = initialFound ? comparison : initial;
++    // Continue after the first match. Earlier entries cannot match the remaining year.
++    for (let next = index + 1; next < timeline.length; next += 1) {
++      const candidate = timeline[next];
++      if (candidate.year === remaining) return initialFound ? [entry, candidate] : [candidate, entry];
++    }
++    return undefined;
++  }
++
++  return undefined;
+ }
