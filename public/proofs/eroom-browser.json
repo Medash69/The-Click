@@ -1,0 +1,187 @@
+{
+  "browser": "Chromium 158.0.8127.37",
+  "date": "2026-12-03T20:38:07.739Z",
+  "floor": 49152,
+  "pages": [
+    {
+      "path": "/",
+      "budget": null,
+      "meterBytes": 453378,
+      "networkBytes": 453391,
+      "network": [
+        {
+          "url": "/",
+          "bytes": 865,
+          "cached": false
+        },
+        {
+          "url": "/assets/index-CUFw10NI.js",
+          "bytes": 189904,
+          "cached": false
+        },
+        {
+          "url": "/assets/index-Bp1wFd9r.css",
+          "bytes": 8215,
+          "cached": false
+        },
+        {
+          "url": "/images/portal.webp",
+          "bytes": 111220,
+          "cached": false
+        },
+        {
+          "url": "/images/energy.webp",
+          "bytes": 24091,
+          "cached": false
+        },
+        {
+          "url": "/images/mobility.webp",
+          "bytes": 23767,
+          "cached": false
+        },
+        {
+          "url": "/images/agriculture.webp",
+          "bytes": 24251,
+          "cached": false
+        },
+        {
+          "url": "/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+          "bytes": 48523,
+          "cached": false
+        },
+        {
+          "url": "/assets/space-grotesk-latin-wght-normal-BhU9QXUp.woff2",
+          "bytes": 22555,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "path": "/museum",
+      "budget": 302252,
+      "meterBytes": 70278,
+      "networkBytes": 70137,
+      "network": [
+        {
+          "url": "/images/habitat.webp",
+          "bytes": 23681,
+          "cached": false
+        },
+        {
+          "url": "/images/technology.webp",
+          "bytes": 22765,
+          "cached": false
+        },
+        {
+          "url": "/images/humanity.webp",
+          "bytes": 23691,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "path": "/museum/energy",
+      "budget": 49152,
+      "meterBytes": 0,
+      "networkBytes": 0,
+      "network": []
+    },
+    {
+      "path": "/product/solar-energy",
+      "budget": 49152,
+      "meterBytes": 956,
+      "networkBytes": 981,
+      "network": [
+        {
+          "url": "/images/timeline-2026.svg",
+          "bytes": 981,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "path": "/games/data-detective",
+      "budget": 49152,
+      "meterBytes": 0,
+      "networkBytes": 0,
+      "network": []
+    },
+    {
+      "path": "/passport",
+      "budget": 49152,
+      "meterBytes": 5852,
+      "networkBytes": 6117,
+      "network": [
+        {
+          "url": "/avatars/solar.svg",
+          "bytes": 649,
+          "cached": false
+        },
+        {
+          "url": "/badges/energy.svg",
+          "bytes": 532,
+          "cached": false
+        },
+        {
+          "url": "/badges/mobility.svg",
+          "bytes": 546,
+          "cached": false
+        },
+        {
+          "url": "/badges/agriculture.svg",
+          "bytes": 558,
+          "cached": false
+        },
+        {
+          "url": "/badges/habitat.svg",
+          "bytes": 541,
+          "cached": false
+        },
+        {
+          "url": "/badges/technology.svg",
+          "bytes": 566,
+          "cached": false
+        },
+        {
+          "url": "/badges/humanity.svg",
+          "bytes": 538,
+          "cached": false
+        },
+        {
+          "url": "/badges/detective.svg",
+          "bytes": 538,
+          "cached": false
+        },
+        {
+          "url": "/badges/eco.svg",
+          "bytes": 543,
+          "cached": false
+        },
+        {
+          "url": "/badges/game.svg",
+          "bytes": 567,
+          "cached": false
+        },
+        {
+          "url": "/badges/architect.svg",
+          "bytes": 539,
+          "cached": false
+        }
+      ]
+    },
+    {
+      "path": "/jury",
+      "budget": 49152,
+      "meterBytes": 0,
+      "networkBytes": 0,
+      "network": []
+    },
+    {
+      "path": "/jury/eroom",
+      "budget": 49152,
+      "meterBytes": 0,
+      "networkBytes": 0,
+      "network": []
+    }
+  ]
+}
