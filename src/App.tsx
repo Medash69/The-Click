@@ -1,4 +1,4 @@
-import { Compass, Gamepad2, Leaf, Menu, Radio, Ticket, UserRound, X, Zap } from 'lucide-react'
+import { Compass, Gamepad2, Layers3, Leaf, Menu, Radio, Ticket, UserRound, X, Zap } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { EcoBoundary } from './components/Eco'
@@ -11,6 +11,7 @@ import { About, Earth, PassportPage, Sources, Visit } from './pages/Other'
 import { Account } from './pages/Account'
 import { Twin } from './pages/Twin'
 import { Guide } from './pages/Guide'
+import { Projects } from './pages/Projects'
 import { CookieChoices } from './components/CookieChoices'
 import { setEco, totalXp } from './lib/passport'
 import { t } from './i18n'
@@ -43,6 +44,7 @@ function Shell() {
         <NavLink to="/passport"><Ticket size={16} aria-hidden />{t.passport}</NavLink>
         <NavLink to="/laboratoire"><Radio size={16} aria-hidden />Le laboratoire</NavLink>
         <NavLink to="/guide">Guide</NavLink>
+        <NavLink to="/projects"><Layers3 size={16} aria-hidden />Projets</NavLink>
       </nav>
       <div className="header-actions"><button type="button" className="eco-switch" aria-label={t.eco} aria-pressed={passport.eco} onClick={() => update((p) => setEco(p, !p.eco))}><Leaf size={16} aria-hidden /> <span>{t.eco}</span></button><Link className="xp-link" to="/profile" aria-label={`Profil, ${totalXp(passport)} XP`}><Zap size={15} aria-hidden /> {totalXp(passport)} XP</Link><Link className="account-link" to={member ? '/profile' : '/login'} aria-label={member ? 'Mon compte' : 'Connexion'}>{member ? <img src={`/avatars/${passport.avatar}.svg`} alt="" width="18" height="18" /> : <UserRound size={16} aria-hidden />}<span>{member ? 'Mon compte' : 'Connexion'}</span></Link></div>
     </div></header>
@@ -66,10 +68,11 @@ function Shell() {
         <Route path="/sources" element={<Sources />} />
         <Route path="/laboratoire" element={<Twin />} />
         <Route path="/guide" element={<Guide />} />
+        <Route path="/projects" element={<Projects />} />
         <Route path="*" element={<div className="wrap inner"><PageTitle title="Cette exposition est introuvable" /><Action to="/museum">Retour au musée</Action></div>} />
       </Routes>
     </main>
-    <footer className="site-footer"><div className="wrap footer-layout"><Brand /><p>Le musée des réussites humaines · Nuit de l’Info 2026</p><nav aria-label="Liens du musée"><Link to="/about">À propos</Link><Link to="/sources">Sources</Link><Link to="/earth-2046">Terre 2046</Link><CookieChoices /></nav></div></footer>
+    <footer className="site-footer"><div className="wrap footer-layout"><Brand /><p>Le musée des réussites humaines · Nuit de l’Info 2026</p><nav aria-label="Liens du musée"><Link to="/about">À propos</Link><Link to="/sources">Sources</Link><Link to="/projects">Autres projets</Link><Link to="/earth-2046">Terre 2046</Link><CookieChoices /></nav></div></footer>
   </div>
 }
 

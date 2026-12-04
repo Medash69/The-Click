@@ -21,8 +21,8 @@ export function PageTitle({ kicker, title, children }: { kicker?: string; title:
   return <div className="page-title">{kicker && <p className="kicker"><span />{kicker}</p>}<h1>{title}</h1>{children && <div className="lead">{children}</div>}</div>
 }
 
-export function Out({ href, children }: { href: string; children: ReactNode }) {
-  return <a className="out" href={href} target="_blank" rel="noreferrer">{children}<ArrowUpRight size={15} aria-hidden /></a>
+export function Out({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
+  return <a className={className ? `out ${className}` : 'out'} href={href} target="_blank" rel="noreferrer">{children}<ArrowUpRight size={15} aria-hidden /></a>
 }
 
 export function Speaker({ text }: { text: string }) {

@@ -48,6 +48,7 @@ Ouvrir l’adresse indiquée par Vite, normalement **http://127.0.0.1:5173**. Le
 | `/passport` et `/profile` | Progression, XP, badges, avatar, historique et réglages. |
 | `/login` | Création de compte et connexion pour synchroniser le passeport avec SQLite. |
 | `/guide` | Écho, guide conversationnel. Il répond à partir du catalogue local et peut utiliser Gemini lorsque l’API est disponible. |
+| `/projects` | Sélection des autres projets web de l’équipe, avec accès direct à leurs sites publics. |
 | `/laboratoire` | Vigie 2046, jumeau numérique du défi myDiL Lille : mesures évolutives, seuil d’alerte et bouton de simulation. |
 | `/earth-2046` | Projection cinématographique fictive débloquée après la découverte des 90 cartels. |
 | `/sources` et `/about` | Références et présentation du projet. |
