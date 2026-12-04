@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Circuits Fritzing · MIRAGE 2046</title><link rel="stylesheet" href="css/laboratoire.css"><script type="module" src="js/circuit-view.mjs"></script></head>
+<body><header class="masthead"><div class="container mast-content"><a class="brand" href="index.html">MIRAGE 2046</a><nav aria-label="Navigation"><a href="index.html">Accueil</a><a href="index.html#mobilite">Banc mobilité</a><a href="index.html#solaire">Banc photovoltaïque</a></nav></div></header>
+<main class="container"><section class="hardware"><div class="section-head"><div><p class="label">Atelier de prototypage</p><h1>Circuits Fritzing</h1></div></div>
+<p>Ouvrez un montage fourni ou choisissez un fichier .fzz depuis votre appareil. Le fichier est lu dans le navigateur.</p>
+<div class="hero-links"><a class="button ghost" href="#mobilite">Ouvrir le .fzz mobilité</a><a class="button ghost" href="#solaire">Ouvrir le .fzz photovoltaïque</a></div>
+<p><label for="archive">Ouvrir un fichier .fzz local</label><br><input id="archive" type="file" accept=".fzz"></p>
+<p id="message" role="status"></p>
+<div class="hardware-grid" id="result" hidden>
+<section class="hardware-card"><h2>Schéma du circuit</h2><p>Vue simplifiée des liaisons extraites du fichier. Les numéros correspondent à la liste des connexions.</p><div class="wiring-frame"><svg id="wiring" role="img" aria-labelledby="wiring-title"></svg></div><h3>Composants</h3><ul id="parts"></ul><h3>Connexions</h3><ul id="wires"></ul></section>
+<section class="hardware-card"><h2>Simulation en direct</h2><p id="description"></p><dl id="metrics"></dl><p class="status" id="reaction" role="status"></p><button type="button" class="button primary" id="event">Simuler un dépassement</button> <button type="button" class="button ghost" id="pause">Mettre en pause</button></section>
+</div></section></main></body></html>

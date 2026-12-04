@@ -11,3 +11,4 @@ playwright-report/
 *.sqlite*
 *.log
 .tmp/
+public/images/photovoltaic Sketch.fzz

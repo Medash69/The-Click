@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11182a">
+  <meta name="description" content="Pilotez les bancs d’essai de MIRAGE 2046, un rover solaire fictif du musée THE CLICK.">
+  <title>MIRAGE 2046 · Laboratoire THE CLICK</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/laboratoire.css">
+  <script type="module" src="js/laboratoire.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="masthead">
+    <div class="container mast-content">
+      <a class="brand" href="#accueil"><img src="icon.svg" width="37" height="37" alt=""><span>MIRAGE <b>2046</b></span></a>
+      <nav aria-label="Navigation principale">
+        <a href="#simulateur">Simulateur</a>
+        <a href="circuit.html#mobilite">Circuits Fritzing</a>
+        <a href="/laboratoire" data-museum hidden>Musée THE CLICK</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container" id="contenu" tabindex="-1">
+    <section class="hero" id="accueil" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="label">THE CLICK <span>/</span> Collection 2046</p>
+        <h1 id="title">MIRAGE <span>2046</span></h1>
+        <p class="hero-intro">Un rover solaire pour les sentiers difficiles d’accès</p>
+        <p>Dans le musée des réussites humaines, ce prototype relie mobilité et énergie. Installé dans une station de terrain fictive, il transporte des instruments et mesure l’effort des moteurs, la production solaire et sa réserve de charge.</p>
+        <div class="hero-links">
+          <a class="button primary" href="#mobilite">Ouvrir la simulation mobilité</a>
+          <a class="button ghost" href="#solaire">Ouvrir la simulation solaire</a>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <img src="images/mirage-2046.webp" width="980" height="653" alt="Rover à quatre roues et toit photovoltaïque sur un sentier désertique">
+        <figcaption>Vue d’artiste · Objet fictif</figcaption>
+      </figure>
+    </section>
+
+    <section class="lab" id="simulateur" aria-labelledby="lab-title">
+      <div class="section-head">
+        <div><p class="label">Ctrl+Alt+Lab · myDiL Lille</p><h2 id="lab-title">Bancs d’essai</h2></div>
+        <p class="live"><span aria-hidden="true"></span><span id="live-state">Données simulées</span></p>
+      </div>
+      <noscript><p>Activez JavaScript pour utiliser la simulation. Les fichiers Fritzing restent disponibles ci-dessous.</p></noscript>
+      <div class="telemetry" aria-label="Télémétrie du rover">
+        <div><span>Courant traction</span><strong id="metric-current">—</strong><small>A</small></div>
+        <div><span>Vitesse</span><strong id="metric-speed">—</strong><small>m/s</small></div>
+        <div><span>Production solaire</span><strong id="metric-solar">—</strong><small>W</small></div>
+        <div><span>Charge batterie</span><strong id="metric-battery">—</strong><small>%</small></div>
+      </div>
+      <nav class="channel-nav" aria-label="Choisir le banc d’essai">
+        <a href="#mobilite" data-channel="mobilite">Mobilité</a>
+        <a href="#solaire" data-channel="solaire">Photovoltaïque</a>
+      </nav>
+      <div id="console" class="console" tabindex="-1">
+        <div class="bench">
+          <div class="bench-title"><div><p class="label" id="channel-label">Traction · L298N</p><h3 id="chart-title">Courant des moteurs</h3></div><span class="bench-clock" id="sim-clock">—</span></div>
+          <div class="chart" aria-labelledby="chart-title">
+            <svg viewBox="0 0 600 238" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="area-color" x2="0" y2="1"><stop offset="0%" stop-color="#67dace" stop-opacity=".3"/><stop offset="100%" stop-color="#67dace" stop-opacity="0"/></linearGradient></defs>
+              <path class="grid" d="M0 12H600 M0 65H600 M0 118H600 M0 171H600 M0 224H600 M150 12V224 M300 12V224 M450 12V224"/>
+              <path id="area" fill="url(#area-color)"/>
+              <line id="threshold" x1="0" x2="600" y1="0" y2="0"/>
+              <polyline id="curve" fill="none"/>
+              <circle id="last-point" r="4" cx="594" cy="0"/>
+            </svg>
+            <div class="chart-axis" id="chart-axis" aria-hidden="true"></div>
+          </div>
+          <div class="chart-note"><span>45 derniers relevés</span><span><i aria-hidden="true"></i><span id="threshold-text"></span></span></div>
+          <details class="readings" id="readings"><summary>Lire les derniers relevés</summary><table><thead><tr><th scope="col">Heure simulée</th><th scope="col" id="reading-label">Mesure</th></tr></thead><tbody id="samples"></tbody></table></details>
+        </div>
+        <aside class="controls" aria-label="Commandes du banc">
+          <p class="status" id="alert" role="status" aria-atomic="true"></p>
+          <p class="response" id="response"></p>
+          <label for="terrain" id="terrain-label">Terrain</label>
+          <select id="terrain"><option value="path">Piste compacte</option><option value="sand">Sable meuble</option></select>
+          <label for="weather" id="weather-label" hidden>Ensoleillement</label>
+          <select id="weather" hidden><option value="clear">Ciel dégagé</option><option value="passing">Nuages passagers</option><option value="shade">Ombre</option></select>
+          <p class="scenario" id="scenario"></p>
+          <button class="button primary incident" type="button" id="breach">Simuler un dépassement</button>
+          <div class="secondary-controls">
+            <button class="button ghost" type="button" id="pause">Mettre en pause</button>
+            <button class="button ghost" type="button" id="reset">Réinitialiser</button>
+          </div>
+        </aside>
+      </div>
+      <div class="log"><h3>Journal du rover</h3><ol id="events"></ol></div>
+    </section>
+
+    <section class="hardware" id="circuits" aria-labelledby="hardware-title">
+      <div class="section-head"><div><p class="label">Atelier de prototypage</p><h2 id="hardware-title">Du schéma à la mesure</h2></div></div>
+      <p>Les annexes reprennent les composants et les liaisons de la vue schématique des fichiers fournis. Les deux bancs utilisent des modèles pédagogiques du comportement du rover. Les fichiers s’ouvrent dans Fritzing après téléchargement.</p>
+      <div class="hardware-grid">
+        <article class="hardware-card">
+          <p class="label">Traction</p><h3>Mobilité</h3>
+          <p>Le NodeMCU commande deux ponts en H L298N, reliés à quatre moteurs DC.</p>
+          <div class="signal"><span>NodeMCU</span><span>2 × L298N</span><span>4 moteurs</span></div>
+          <div class="hardware-actions"><a class="button ghost" href="circuit.html#mobilite">Ouvrir le .fzz dans le navigateur</a><a href="circuits/mobilite.fzz" download="mobility Sketch.fzz">Télécharger le .fzz mobilité</a></div>
+          <details data-circuit="mobilite"><summary>Voir les liaisons du fichier mobilité</summary><div class="circuit-detail"></div></details>
+        </article>
+        <article class="hardware-card">
+          <p class="label">Recharge</p><h3>Photovoltaïque</h3>
+          <p>Le schéma relie un panneau 6 V et une batterie LiPo à la carte PWM. Le NodeMCU est aussi relié au module HW-307.</p>
+          <div class="signal"><span>Panneau 6 V</span><span>Carte PWM</span><span>Batterie LiPo</span></div>
+          <div class="hardware-actions"><a class="button ghost" href="circuit.html#solaire">Ouvrir le .fzz dans le navigateur</a><a href="circuits/photovoltaique.fzz" download="photovoltaic Sketch.fzz">Télécharger le .fzz solaire</a></div>
+          <details data-circuit="solaire"><summary>Voir les liaisons du fichier photovoltaïque</summary><div class="circuit-detail"></div></details>
+        </article>
+      </div>
+    </section>
+
+    <section class="method" aria-labelledby="method-title">
+      <h2 id="method-title">Lire la simulation</h2>
+      <p>Une seconde représente deux minutes sur le terrain. L’ensoleillement suit un cycle jour-nuit, les nuages modulent la puissance et la batterie évolue selon la différence entre production et consommation. Les irrégularités du terrain et le faible bruit du capteur suivent des variations reproductibles.</p>
+      <p>La batterie de 112 Wh, le panneau de 30 W et les seuils du rover sont des hypothèses de démonstration. Les deux .fzz documentent les montages de référence. Le banc web simule un comportement et le simulateur de Fritzing utilise des modèles SPICE propres aux composants compatibles.</p>
+      <p>Une fois chargée en HTTP local ou en HTTPS, la démonstration peut être rouverte hors ligne sur le même navigateur.</p>
+      <ul><li><a href="https://www.nuitdelinfo.com/defis/01a21de8-b424-7777-ba0f-f255a4769b1a">Défi officiel Ctrl+Alt+Lab</a></li><li><a href="https://blog.fritzing.org/2022/06/27/Simulating-Circuits-with-Fritzing">Documentation du simulateur Fritzing</a></li></ul>
+    </section>
+  </main>
+  <footer><div class="container footer-content"><span>MIRAGE 2046 · Nuit de l’Info 2026</span><a data-museum href="/laboratoire" hidden>Revenir au laboratoire du musée</a></div></footer>
+</body>
+</html>

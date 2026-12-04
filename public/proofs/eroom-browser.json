@@ -1,32 +1,32 @@
 {
   "browser": "Chromium 158.0.8127.37",
-  "date": "2026-12-03T20:38:07.739Z",
+  "date": "2026-12-04T00:11:01.624Z",
   "floor": 49152,
   "pages": [
     {
       "path": "/",
       "budget": null,
-      "meterBytes": 453378,
-      "networkBytes": 453391,
+      "meterBytes": 505009,
+      "networkBytes": 505059,
       "network": [
         {
           "url": "/",
-          "bytes": 865,
+          "bytes": 864,
           "cached": false
         },
         {
-          "url": "/assets/index-CUFw10NI.js",
-          "bytes": 189904,
+          "url": "/assets/index-D4J-zyPw.js",
+          "bytes": 236863,
           "cached": false
         },
         {
-          "url": "/assets/index-Bp1wFd9r.css",
-          "bytes": 8215,
+          "url": "/assets/index-Dnpi4Avs.css",
+          "bytes": 11873,
           "cached": false
         },
         {
-          "url": "/images/portal.webp",
-          "bytes": 111220,
+          "url": "/images/hero-gallery.webp",
+          "bytes": 112272,
           "cached": false
         },
         {
@@ -58,7 +58,7 @@
     },
     {
       "path": "/museum",
-      "budget": 302252,
+      "budget": 336672,
       "meterBytes": 70278,
       "networkBytes": 70137,
       "network": [
@@ -82,19 +82,40 @@
     {
       "path": "/museum/energy",
       "budget": 49152,
-      "meterBytes": 0,
-      "networkBytes": 0,
-      "network": []
+      "meterBytes": 23848,
+      "networkBytes": 23656,
+      "network": [
+        {
+          "url": "/images/energy-low.webp",
+          "bytes": 5772,
+          "cached": false
+        },
+        {
+          "url": "/images/products/solar-energy-low.webp",
+          "bytes": 5976,
+          "cached": false
+        },
+        {
+          "url": "/images/products/smart-batteries-low.webp",
+          "bytes": 5980,
+          "cached": false
+        },
+        {
+          "url": "/images/products/smart-grid-low.webp",
+          "bytes": 5928,
+          "cached": false
+        }
+      ]
     },
     {
       "path": "/product/solar-energy",
       "budget": 49152,
-      "meterBytes": 956,
-      "networkBytes": 981,
+      "meterBytes": 8062,
+      "networkBytes": 8014,
       "network": [
         {
-          "url": "/images/timeline-2026.svg",
-          "bytes": 981,
+          "url": "/images/eras/solar-energy-2026.webp",
+          "bytes": 8014,
           "cached": false
         }
       ]
@@ -170,14 +191,14 @@
       ]
     },
     {
-      "path": "/jury",
+      "path": "/laboratoire",
       "budget": 49152,
       "meterBytes": 0,
       "networkBytes": 0,
       "network": []
     },
     {
-      "path": "/jury/eroom",
+      "path": "/about",
       "budget": 49152,
       "meterBytes": 0,
       "networkBytes": 0,

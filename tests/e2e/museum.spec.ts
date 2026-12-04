@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { products } from '../../data/museum'
 
 test('introduction, visite et fragment préservés après rafraîchissement', async ({ page }) => {
   const errors: string[] = []
@@ -37,7 +38,7 @@ test('introduction, visite et fragment préservés après rafraîchissement', as
   await expect(page.getByText('Fragment dans le passeport')).toBeVisible()
   await page.getByRole('link', { name: 'Passeport', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Kaï' })).toBeVisible()
-  await expect(page.getByText('60 XP', { exact: true }).last()).toBeVisible()
+  await expect(page.getByText('75 XP', { exact: true }).last()).toBeVisible()
   expect(errors).toEqual([])
 })
 
@@ -80,7 +81,7 @@ test('mode mobile, accès éducatif et contrôle Axe', async ({ page }) => {
   await page.screenshot({ path: 'test-results/mobile-museum.png', fullPage: true })
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
   expect(results.violations).toEqual([])
-  await page.getByRole('link', { name: /Terre 2046 Les six badges/ }).click()
+  await page.getByRole('link', { name: /Terre 2046 0 \/ 90 cartels lus/ }).click()
   await page.getByRole('link', { name: 'Visite éducative libre' }).click()
   await expect(page.locator('.earth .feature-link')).toHaveCount(18)
 })
@@ -99,13 +100,45 @@ test('mission de salle, badge et certificat de la collection complète', async (
   }
   await page.goto('/passport')
   await expect(page.locator('.badge-grid li').filter({ hasText: 'Energy Guardian' })).toContainText('Obtenu')
-  await page.evaluate(() => {
+  const readings = products.flatMap(({ slug, timeline }) => timeline.map(({ year }) => `${slug}:${year}`)).filter((id) => id !== 'solar-energy:2026')
+  await page.evaluate((ids) => {
     const key = 'the-click-passport-v1'
     const profile = JSON.parse(localStorage.getItem(key)!)
-    for (const id of ['mobility', 'agriculture', 'habitat', 'technology', 'humanity']) profile.rewards.push({ type: 'room', id })
+    profile.rewards = profile.rewards.filter((reward: { type: string }) => reward.type !== 'read')
+    for (const id of ids) profile.rewards.push({ type: 'read', id })
     localStorage.setItem(key, JSON.stringify(profile))
-  })
+  }, readings)
   await page.goto('/earth-2046')
+  await expect(page.getByText('89 / 90 cartels lus')).toBeVisible()
+  await page.goto('/product/solar-energy')
+  await expect(page.getByText('Époque découverte')).toBeVisible()
+  await page.goto('/earth-2046')
+  await expect(page.getByRole('region', { name: 'Projection privée Terre 2046' })).toBeVisible()
+  await page.getByRole('button', { name: 'Chapitre suivant' }).click()
+  await expect(page.getByRole('heading', { name: 'Smart Mobility' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Certificat Future Architect' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Imprimer le certificat' })).toBeEnabled()
+  await expect(page.locator('.future-globe canvas')).toHaveCount(0)
+  const webGl = await page.evaluate(() => Boolean(document.createElement('canvas').getContext('webgl2')))
+  if (webGl) {
+    const texture = page.waitForResponse((response) => response.url().endsWith('/images/earth-texture.webp'))
+    await page.getByRole('button', { name: 'Explorer le globe 3D' }).click()
+    expect((await texture).ok()).toBe(true)
+    await expect(page.locator('.future-globe canvas')).toBeVisible()
+    await page.getByRole('button', { name: 'Fermer le globe' }).click()
+    await expect(page.locator('.future-globe canvas')).toHaveCount(0)
+  }
+})
+
+test('le laboratoire actualise les mesures et simule une saturation', async ({ page }) => {
+  await page.goto('/laboratoire')
+  await expect(page.getByText(/Cycle 23/)).toBeVisible()
+  await expect(page.getByText(/Cycle 24/)).toBeVisible()
+  await page.getByRole('button', { name: 'Simuler un dépassement' }).click()
+  await expect(page.getByRole('status')).toContainText('Électrovanne fermée')
+  await page.getByRole('button', { name: 'Mettre en pause' }).click()
+  await page.getByRole('button', { name: 'Réinitialiser' }).click()
+  await expect(page.getByRole('status')).toContainText('Irrigation disponible')
+  await page.goto('/jury')
+  await expect(page.getByRole('heading', { name: 'Cette exposition est introuvable' })).toBeVisible()
 })

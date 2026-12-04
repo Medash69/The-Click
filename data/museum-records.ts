@@ -41,16 +41,16 @@ function status(year: Year, announced: boolean): TimelineEntry['factualStatus'] 
 export function makeProduct(room: Room, [slug, title, shortDescription, entries, goalOrder]: Exhibit): Product {
   const productGoals = [...(goalOrder ?? room.sdgs)];
   return {
-    id: slug, slug, roomId: room.id, title, shortDescription, image: room.image,
-    imageAlt: room.imageAlt, sdgs: productGoals, badgeId: room.badgeId,
+    id: slug, slug, roomId: room.id, title, shortDescription, image: `/images/products/${slug}.webp`,
+    imageAlt: `Illustration originale de l’innovation ${title}`, sdgs: productGoals, badgeId: room.badgeId,
     timeline: years.map((year, index) => {
       const entry = entries[index];
       const [entryTitle, summary, description, story, innovation, advantage, limitation, environmentalImpact, socialImpact, source, announced] = entry;
       const narration = year === 2046 ? 'Scène de fiction du musée.' : year === 2036 ? 'Perspective conditionnelle pour la transition.' : `Repère de ${year}.`;
       return {
         year, title: entryTitle, summary, description, story, innovation,
-        problem: shortDescription, image: `/images/timeline-${year}.svg`,
-        imageAlt: eraImageDescriptions[year],
+        problem: shortDescription, image: `/images/eras/${slug}-${year}.webp`,
+        imageAlt: `Illustration de l’exposition ${title}, époque ${year}`,
         audioText: `${narration} ${entryTitle}. ${summary} ${description} ${story} ${limitation}`,
         advantages: [advantage], limitations: [limitation], environmentalImpact, socialImpact,
         sdgs: [...focusGoals[slug][year]],
@@ -60,14 +60,6 @@ export function makeProduct(room: Room, [slug, title, shortDescription, entries,
     }),
   };
 }
-
-const eraImageDescriptions = {
-  2006: 'Illustration de 2006, un écran cathodique au-dessus de toits dans des tons chauds',
-  2016: 'Illustration de 2016, un smartphone relié à un réseau dans des tons bleus',
-  2026: 'Illustration de 2026, un tableau de suivi numérique au milieu de bâtiments',
-  2036: 'Illustration prospective de 2036, des bâtiments autour d’un pavillon cyan au bord de l’eau',
-  2046: 'Illustration fictive de 2046, un pavillon futuriste entouré de collines et de végétation',
-} satisfies Record<Year, string>;
 
 const focusGoals = {
   'solar-energy': { 2006: [7, 9], 2016: [7, 9, 13], 2026: [7, 9, 12], 2036: [7, 13], 2046: [7, 12, 13] },

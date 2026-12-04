@@ -69,13 +69,18 @@ export function EcoBoundary({ children }: { children: ReactNode }) {
   </ArtBudget.Provider>
 }
 
-export function Art({ src, alt, className, batch = 1 }: { src: string; alt: string; className?: string; batch?: number }) {
+export function useArtSource(src: string, batch = 1) {
   const { passport } = usePassport()
   const budget = useContext(ArtBudget)
   if (passport.eco) return null
   const max = budget === null ? Infinity : Math.max(0, budget - 4096) / batch
-  const fullLimit = src.includes('portal') ? 114688 : 24576
-  if (max < 6144) return null
-  const variant = src.endsWith('.webp') && max < fullLimit ? src.replace(/\.webp$/, '-low.webp') : src
-  return <img className={className} src={variant} alt={alt} decoding="async" />
+  const era = src.startsWith('/images/eras/')
+  const fullLimit = era ? 8704 : src.includes('portal') || src.includes('hero-gallery') ? 114688 : 24576
+  if (max < (era ? 4096 : 6144)) return null
+  return src.endsWith('.webp') && max < fullLimit ? src.replace(/\.webp$/, '-low.webp') : src
+}
+
+export function Art({ src, alt, className, batch = 1 }: { src: string; alt: string; className?: string; batch?: number }) {
+  const variant = useArtSource(src, batch)
+  return variant && <img className={className} src={variant} alt={alt} decoding="async" />
 }

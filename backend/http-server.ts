@@ -2,6 +2,10 @@ import { createHash, timingSafeEqual } from 'node:crypto'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
 import { eras, goals, products, rooms, years } from '../data/museum'
+import { createAccountHandler } from './account-http'
+import type { AccountStore } from './accounts'
+import { json, readJsonBody } from './http-json'
+import { generateGuideAnswer } from './guide'
 import { createMuseumMcp } from './mcp'
 import { serveMuseumPage } from './static'
 import { visitPlanResponse, type VisitPlanStore } from './visit-plans'
@@ -12,18 +16,12 @@ const planPath = /^\/api\/visit-plans\/([a-f\d]{8}-[a-f\d]{4}-4[a-f\d]{3}-[89ab]
 
 type MuseumHttpOptions = {
   store: VisitPlanStore
+  accounts?: AccountStore
   writeToken?: string
   publicBaseUrl?: string
   allowedHosts?: string[]
   allowedOrigins?: string[]
   staticRoot?: string
-}
-
-function json(response: ServerResponse, status: number, data: unknown) {
-  response.writeHead(status, {
-    'content-type': 'application/json; charset=utf-8',
-    'cache-control': 'no-store',
-  }).end(JSON.stringify(data))
 }
 
 function rpcError(response: ServerResponse, status: number, message: string) {
@@ -47,44 +45,16 @@ function isAllowedMcpRequest(
   return origin === undefined || allowedOrigins.has(origin) || (localHosts.includes(hostname) && origin === `http://${host}`)
 }
 
-async function parseMcpBody(request: IncomingMessage, response: ServerResponse): Promise<unknown> {
-  const mediaType = request.headers['content-type']?.split(';')[0]?.trim().toLowerCase()
-  if (mediaType !== 'application/json') {
-    response.setHeader('connection', 'close')
-    rpcError(response, 415, 'Content-Type must be application/json')
-    return
-  }
-  if (Number(request.headers['content-length']) > maxMcpBodyBytes) {
-    response.setHeader('connection', 'close')
-    rpcError(response, 413, 'Request exceeds 16 KiB')
-    return
-  }
-  const chunks: Buffer[] = []
-  let size = 0
-  for await (const chunk of request.iterator({ destroyOnReturn: false }) as AsyncIterable<Buffer>) {
-    size += chunk.length
-    if (size > maxMcpBodyBytes) {
-      response.setHeader('connection', 'close')
-      rpcError(response, 413, 'Request exceeds 16 KiB')
-      return
-    }
-    chunks.push(chunk)
-  }
-  try {
-    return JSON.parse(Buffer.concat(chunks, size).toString('utf8')) as unknown
-  } catch {
-    rpcError(response, 400, 'Invalid JSON')
-  }
-}
-
 export function createMuseumHttpServer(options: MuseumHttpOptions) {
-  const { store, writeToken, publicBaseUrl, staticRoot } = options
+  const { store, accounts, writeToken, publicBaseUrl, staticRoot } = options
+  const serveAccount = accounts ? createAccountHandler(accounts, publicBaseUrl) : undefined
   const deploymentHost = publicBaseUrl ? new URL(publicBaseUrl).host : undefined
   const allowedHosts = new Set([...localHosts, ...(options.allowedHosts ?? []).map((host) => host.toLowerCase())])
   if (deploymentHost) allowedHosts.add(deploymentHost)
   const allowedOrigins = new Set(options.allowedOrigins ?? [])
   if (publicBaseUrl) allowedOrigins.add(publicBaseUrl)
   const writeDigest = writeToken ? tokenDigest(writeToken) : undefined
+  let guideAvailableAt = 0
 
   async function serveMcp(request: IncomingMessage, response: ServerResponse) {
     if (!isAllowedMcpRequest(request, allowedHosts, allowedOrigins)) {
@@ -97,8 +67,15 @@ export function createMuseumHttpServer(options: MuseumHttpOptions) {
       return
     }
 
-    const payload = await parseMcpBody(request, response)
-    if (response.writableEnded || response.destroyed) return
+    const body = await readJsonBody(request, maxMcpBodyBytes)
+    if (response.destroyed) return
+    if (!body.valid) {
+      if (body.status !== 400) response.setHeader('connection', 'close')
+      const errors = { 400: 'Invalid JSON', 413: 'Request exceeds 16 KiB', 415: 'Content-Type must be application/json' }
+      rpcError(response, body.status, errors[body.status])
+      return
+    }
+    const payload = body.value
     if (payload === null || typeof payload !== 'object' || Array.isArray(payload)) {
       rpcError(response, 400, 'Expected a JSON-RPC object')
       return
@@ -119,6 +96,23 @@ export function createMuseumHttpServer(options: MuseumHttpOptions) {
       const { pathname } = new URL(request.url ?? '/', 'http://localhost')
       if (pathname === '/mcp') {
         await serveMcp(request, response)
+        return
+      }
+      if (pathname === '/api/account' || pathname.startsWith('/api/account/')) {
+        if (serveAccount) await serveAccount(request, response, pathname)
+        else json(response, 404, { error: 'Ressource introuvable.' })
+        return
+      }
+      if (pathname === '/api/guide' && request.method === 'POST') {
+        if (!isAllowedMcpRequest(request, allowedHosts, allowedOrigins)) { json(response, 403, {}); return }
+        const body = await readJsonBody(request, 8192)
+        const question = body.valid && typeof body.value === 'object' && body.value !== null && 'question' in body.value ? body.value.question : undefined
+        if (typeof question !== 'string' || !question.trim() || question.length > 300) { json(response, 400, {}); return }
+        if (Date.now() < guideAvailableAt) { json(response, 429, {}); return }
+        guideAvailableAt = Date.now() + 500
+        const history = body.valid && typeof body.value === 'object' && body.value !== null && 'history' in body.value && Array.isArray(body.value.history) ? body.value.history.filter((item): item is { role: 'user' | 'bot'; text: string } => item && (item.role === 'user' || item.role === 'bot') && typeof item.text === 'string' && item.text.length <= 1000).slice(-6) : []
+        const text = await generateGuideAnswer(question.trim(), history).catch(() => undefined)
+        json(response, text ? 200 : 503, text ? { text } : {})
         return
       }
       if (request.method !== 'GET' && request.method !== 'HEAD') {

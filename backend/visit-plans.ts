@@ -1,9 +1,6 @@
 import { randomUUID } from 'node:crypto'
-import { mkdirSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
-import { DatabaseSync } from 'node:sqlite'
-import { fileURLToPath } from 'node:url'
 import type { Product, Room } from '../data/museum'
+import { openMuseumDatabase } from './database'
 
 type VisitPlanDraft = {
   title: string
@@ -16,16 +13,9 @@ type StoredVisitPlan = VisitPlanDraft & {
   createdAt: string
 }
 
-const defaultDatabasePath = fileURLToPath(new URL('../.local/the-click.sqlite', import.meta.url))
-
-export function openVisitPlanStore(path = process.env.CLICK_DB_PATH?.trim() || defaultDatabasePath) {
-  const databasePath = path === ':memory:' ? path : resolve(path)
-  if (databasePath !== ':memory:') mkdirSync(dirname(databasePath), { recursive: true })
-
-  const database = new DatabaseSync(databasePath)
+export function openVisitPlanStore(path?: string) {
+  const database = openMuseumDatabase(path)
   database.exec(`
-    PRAGMA busy_timeout = 5000;
-    PRAGMA journal_mode = WAL;
     CREATE TABLE IF NOT EXISTS visit_plans (
       id TEXT PRIMARY KEY,
       payload TEXT NOT NULL

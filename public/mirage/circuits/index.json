@@ -1,0 +1,202 @@
+{
+  "mobilite": {
+    "name": "mobility Sketch.fzz",
+    "download": "mobilite.fzz",
+    "components": [
+      {
+        "ref": "Mod1",
+        "name": "NodeMCU"
+      },
+      {
+        "ref": "M2",
+        "name": "Moteur DC"
+      },
+      {
+        "ref": "M4",
+        "name": "Moteur DC"
+      },
+      {
+        "ref": "S3",
+        "name": "Pont en H L298N"
+      },
+      {
+        "ref": "BAT1",
+        "name": "Pile"
+      },
+      {
+        "ref": "S5",
+        "name": "Pont en H L298N"
+      },
+      {
+        "ref": "M5",
+        "name": "Moteur DC"
+      },
+      {
+        "ref": "M6",
+        "name": "Moteur DC"
+      },
+      {
+        "ref": "Breadboard1",
+        "name": "Plaque d’essai"
+      }
+    ],
+    "nets": [
+      [
+        "BAT1 · connector0",
+        "Breadboard1 · A9",
+        "Breadboard1 · D9",
+        "Breadboard1 · E9",
+        "S3 · 12V",
+        "S5 · 12V"
+      ],
+      [
+        "BAT1 · connector1",
+        "Breadboard1 · A12",
+        "Breadboard1 · D12",
+        "Breadboard1 · E12",
+        "S3 · GND",
+        "S5 · GND"
+      ],
+      [
+        "M2 · connector0",
+        "S3 · M1-02"
+      ],
+      [
+        "M2 · connector1",
+        "S3 · M1-01"
+      ],
+      [
+        "M4 · connector0",
+        "S3 · M2-02"
+      ],
+      [
+        "M4 · connector1",
+        "S3 · M2-01"
+      ],
+      [
+        "M5 · connector0",
+        "S5 · M1-02"
+      ],
+      [
+        "M5 · connector1",
+        "S5 · M1-01"
+      ],
+      [
+        "M6 · connector0",
+        "S5 · M2-02"
+      ],
+      [
+        "M6 · connector1",
+        "S5 · M2-01"
+      ],
+      [
+        "Mod1 · connector10",
+        "S5 · IN4"
+      ],
+      [
+        "Mod1 · connector11",
+        "S5 · IN3"
+      ],
+      [
+        "Mod1 · connector12",
+        "S5 · IN2"
+      ],
+      [
+        "Mod1 · connector13",
+        "S5 · IN1"
+      ],
+      [
+        "Mod1 · connector19",
+        "S3 · IN4"
+      ],
+      [
+        "Mod1 · connector20",
+        "S3 · IN3"
+      ],
+      [
+        "Mod1 · connector21",
+        "S3 · IN2"
+      ],
+      [
+        "Mod1 · connector22",
+        "S3 · IN1"
+      ],
+      [
+        "Mod1 · connector29",
+        "S3 · 5V"
+      ],
+      [
+        "S3 · ENA",
+        "S3 · ENA-5V"
+      ],
+      [
+        "S3 · ENB",
+        "S3 · ENB-5V"
+      ]
+    ]
+  },
+  "solaire": {
+    "name": "photovoltaic Sketch.fzz",
+    "download": "photovoltaique.fzz",
+    "components": [
+      {
+        "ref": "Composant1",
+        "name": "Module HW-307"
+      },
+      {
+        "ref": "U1",
+        "name": "Batterie LiPo"
+      },
+      {
+        "ref": "PV3",
+        "name": "Panneau 6 V"
+      },
+      {
+        "ref": "Mod3",
+        "name": "NodeMCU"
+      },
+      {
+        "ref": "Composant3",
+        "name": "Carte PWM"
+      }
+    ],
+    "nets": [
+      [
+        "Composant1 · -",
+        "Mod3 · connector28"
+      ],
+      [
+        "Composant1 · S",
+        "Mod3 · connector20"
+      ],
+      [
+        "Composant1 · VCC",
+        "Mod3 · connector29"
+      ],
+      [
+        "Composant3 · connector123",
+        "Mod3 · connector25"
+      ],
+      [
+        "Composant3 · connector144",
+        "Mod3 · connector24"
+      ],
+      [
+        "Composant3 · connector61",
+        "PV3 · +"
+      ],
+      [
+        "Composant3 · connector62",
+        "PV3 · -"
+      ],
+      [
+        "Composant3 · connector65",
+        "U1 · connector1"
+      ],
+      [
+        "Composant3 · connector66",
+        "U1 · connector0"
+      ]
+    ]
+  }
+}

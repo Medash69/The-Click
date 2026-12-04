@@ -3,8 +3,10 @@ import { useEffect, useState, type CSSProperties } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { eras, products, rooms, years, type Year } from '../../data/museum'
 import { Art } from '../components/Eco'
+import { MuseumCarousel } from '../components/MuseumCarousel'
+import ThreeDCardDemo from '../components/3d-card-demo'
 import { Action, Back, MeterBar, PageTitle, RoomIcon, Speaker } from '../components/UI'
-import { grant, hasReward, roomReward } from '../lib/passport'
+import { grant, hasReward, readingProgress, roomReward } from '../lib/passport'
 import { usePassport } from '../state'
 
 export function RoomGrid({ limit = rooms.length }: { limit?: number }) {
@@ -22,12 +24,13 @@ export function RoomGrid({ limit = rooms.length }: { limit?: number }) {
 
 export function Hall() {
   const { passport } = usePassport()
-  const unlocked = rooms.every(({ id }) => hasReward(passport, 'room', id))
+  const reading = readingProgress(passport, products)
   return <div className="wrap inner hall">
     <div className="hall-title"><PageTitle kicker="MUSÉE DES RÉUSSITES HUMAINES" title="Le Grand Hall."><p>Ouvrez une porte et retrouvez les innovations qui ont façonné 2046.</p></PageTitle><Action to="/timeline" subtle>Machine temporelle</Action></div>
     <RoomGrid />
+    <MuseumCarousel />
     <div className="split hall-doors"><Link className="feature-link tile" to="/games"><Gamepad2 /><div><h2>Games Room</h2><p>Trois missions pour mettre vos connaissances à l’épreuve.</p></div><ArrowRight /></Link>
-      <Link className="feature-link tile" to="/earth-2046"><LockKeyhole /><div><h2>Terre 2046</h2><p>{unlocked ? 'Votre exposition finale est déverrouillée.' : 'Les six badges ouvrent l’exposition finale.'}</p></div><ArrowRight /></Link></div>
+      <Link className="feature-link tile" to="/earth-2046"><LockKeyhole /><div><h2>Terre 2046</h2><p>{reading.complete ? 'Votre exposition finale est déverrouillée.' : `${reading.count} / ${reading.total} cartels lus`}</p></div><ArrowRight /></Link></div>
   </div>
 }
 
@@ -59,14 +62,16 @@ export function RoomPage() {
   return <div className="wrap inner exhibit" style={{ '--accent': room.color } as CSSProperties}>
     <Back to="/museum">Le Grand Hall</Back>
     <div className="room-banner">
-      <Art className="card-art" src={room.image} alt="Illustration de la salle en 2046" />
+      <Art className="card-art" src={room.image} alt="Illustration de la salle en 2046" batch={4} />
       <div className="card-gradient" />
       <div><span className="room-icon"><RoomIcon id={room.id} size={26} /></span><PageTitle title={room.title}><p>{room.description}</p></PageTitle></div>
     </div>
     <div className="room-progress"><span>{count} / 3 fragments collectés</span><MeterBar value={count} max={3} label="Fragments collectés" color={room.color} /><span>{completed && <Check size={16} />} {room.badgeName}</span></div>
-    <section className="room-exhibits"><h2>Les innovations</h2><div className="room-grid">{exhibits.map((product, index) => <Link key={product.slug} className="tile product-tile" to={`/product/${product.slug}`}>
+    {room.id === 'agriculture' && <p className="lab-room-link"><Action to="/laboratoire" subtle>Observer la balise Vigie 2046</Action></p>}
+    <section className="room-exhibits"><h2>Les innovations</h2><div className="room-grid">{exhibits.map((product, index) => <ThreeDCardDemo key={product.slug} disableMotion={passport.eco}><Link className="tile product-tile exhibit-link" to={`/product/${product.slug}`}>
+      <Art className="product-tile-art" src={product.image} alt="" batch={4} />
       <span className="room-icon"><RoomIcon id={room.id} /></span><span className="product-order">0{index + 1}</span><h3>{product.title}</h3><p>{product.shortDescription}</p><span className="product-open">{hasReward(passport, 'product', product.slug) ? 'Fragment collecté' : 'Ouvrir la fiche'}<ArrowRight size={16} /></span>
-    </Link>)}</div></section>
+    </Link></ThreeDCardDemo>)}</div></section>
     <section className="tile mission"><h2>Mission de la salle</h2><p>{room.mission}</p><p>{challenge.question}</p>
       {!mission ? <div className="answer-grid">{challenge.options.map((answer, index) => <button className="button subtle" type="button" key={answer} onClick={() => { const correct = index === challenge.correct; setMissionAnswer(correct ? 'correct' : 'wrong'); if (correct) update((current) => roomReward(grant(current, 'mission', room.id), room.id, ids)) }}>{answer}</button>)}</div> : <p className="success"><Check size={18} /> Mission validée.</p>}
       {missionAnswer === 'wrong' && <p role="status">Relisez les cartels de la salle et essayez une autre réponse.</p>}

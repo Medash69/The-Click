@@ -1,23 +1,25 @@
-import { Check, CircleHelp, Clock, Database, Droplets, Gamepad2, House, Zap } from 'lucide-react'
+import { ArrowRight, Check, CircleHelp, Clock, Database, Droplets, Gamepad2, House, Zap } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { products, years, type Year } from '../../data/museum'
 import { Action, Back, PageTitle } from '../components/UI'
+import { Art } from '../components/Eco'
 import { evaluateCity, projects } from '../lib/city'
 import { analyzeScenario, createDecision, decisionSchema, monthName, scenarios, type AuditDecision, type ScenarioId } from '../lib/detective'
 import { grant, hasReward } from '../lib/passport'
 import { usePassport } from '../state'
 
 const games = [
-  { slug: 'green-city', title: 'Build Your Green City', description: 'Construisez une ville durable avec 100 crédits.', Icon: House },
-  { slug: 'timeline-quiz', title: 'Time Machine Quiz', description: 'Reliez cinq innovations à la bonne époque.', Icon: Clock },
-  { slug: 'data-detective', title: 'Data Detective Mission', description: 'Retrouvez une anomalie dans un relevé solaire et tracez votre décision.', Icon: Database },
+  { slug: 'green-city', title: 'Build Your Green City', description: 'Construisez une ville durable avec 100 crédits.', kind: 'Simulation', image: '/images/habitat.webp', Icon: House },
+  { slug: 'timeline-quiz', title: 'Time Machine Quiz', description: 'Reliez cinq innovations à la bonne époque.', kind: '5 questions', image: '/images/mobility.webp', Icon: Clock },
+  { slug: 'data-detective', title: 'Data Detective Mission', description: 'Retrouvez une anomalie dans un relevé solaire et tracez votre décision.', kind: 'Enquête', image: '/images/energy.webp', Icon: Database },
 ]
 
 export function Games() {
   const { passport } = usePassport()
-  return <div className="wrap inner"><Back to="/museum">Le Grand Hall</Back><PageTitle kicker="JEUX DU MUSÉE" title="Games Room."><p>Trois missions pour expérimenter les choix du musée.</p></PageTitle>
-    <div className="room-grid">{games.map(({ slug, title, description, Icon }) => <Link key={slug} to={`/games/${slug}`} className="tile product-tile"><span className="room-icon"><Icon /></span><h2>{title}</h2><p>{description}</p><span className="product-open">{hasReward(passport, 'game', slug) ? 'Rejouer' : 'Lancer le jeu'}<Gamepad2 size={17} /></span></Link>)}</div>
+  const completed = games.filter(({ slug }) => hasReward(passport, 'game', slug)).length
+  return <div className="wrap inner games-landing"><Back to="/museum">Le Grand Hall</Back><div className="games-heading"><PageTitle kicker="JEUX DU MUSÉE" title="Games Room."><p>Expérimente les choix du musée et gagne des XP.</p></PageTitle><p><Gamepad2 aria-hidden /> {completed} / {games.length} missions terminées</p></div>
+    <div className="games-grid">{games.map(({ slug, title, description, kind, image, Icon }) => <Link key={slug} to={`/games/${slug}`} className="game-cover"><Art src={image} alt="" className="card-art" batch={3} /><div className="card-gradient" /><span className="room-icon"><Icon /></span><div><p className="game-kind">{kind}</p><h2>{title}</h2><p>{description}</p><span className="product-open">{hasReward(passport, 'game', slug) ? 'Rejouer' : 'Lancer le jeu'}<ArrowRight size={18} aria-hidden /></span></div></Link>)}</div>
   </div>
 }
 

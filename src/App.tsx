@@ -1,4 +1,4 @@
-import { ArrowUpRight, Compass, Gamepad2, Leaf, Menu, Ticket, X, Zap } from 'lucide-react'
+import { Compass, Gamepad2, Leaf, Menu, Radio, Ticket, UserRound, X, Zap } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { EcoBoundary } from './components/Eco'
@@ -7,19 +7,23 @@ import { Story } from './pages/Story'
 import { Hall, RoomPage, Timeline } from './pages/Museum'
 import { ProductPage } from './pages/Product'
 import { City, Detective, Games, TimelineQuiz } from './pages/Games'
-import { About, Earth, Jury, PassportPage, Sources, Visit } from './pages/Other'
+import { About, Earth, PassportPage, Sources, Visit } from './pages/Other'
+import { Account } from './pages/Account'
+import { Twin } from './pages/Twin'
+import { Guide } from './pages/Guide'
+import { CookieChoices } from './components/CookieChoices'
 import { setEco, totalXp } from './lib/passport'
 import { t } from './i18n'
 import { usePassport } from './state'
 
 function Brand() {
-  return <Link to="/" className="brand" aria-label="THE CLICK, accueil"><span className="brand-mark"><Zap size={23} fill="currentColor" aria-hidden /></span><span>THE CLICK<small>SMART GREEN 2046</small></span></Link>
+  return <Link to="/" className="brand" aria-label="THE CLICK, accueil"><span className="brand-mark"><img src="/images/IconeTheClickVert.png" alt="" /></span><span>THE CLICK<small>SMART GREEN 2046</small></span></Link>
 }
 
 function Shell() {
   const [menu, setMenu] = useState(false)
   const { pathname, key } = useLocation()
-  const { passport, update } = usePassport()
+  const { passport, update, member } = usePassport()
   useEffect(() => {
     setMenu(false)
     window.scrollTo(0, 0)
@@ -37,9 +41,10 @@ function Shell() {
         <NavLink to="/museum"><Compass size={16} aria-hidden />{t.museum}</NavLink>
         <NavLink to="/games"><Gamepad2 size={17} aria-hidden />{t.games}</NavLink>
         <NavLink to="/passport"><Ticket size={16} aria-hidden />{t.passport}</NavLink>
-        <NavLink to="/jury">{t.jury}<ArrowUpRight size={13} aria-hidden /></NavLink>
+        <NavLink to="/laboratoire"><Radio size={16} aria-hidden />Le laboratoire</NavLink>
+        <NavLink to="/guide">Guide</NavLink>
       </nav>
-      <div className="header-actions"><button type="button" className="eco-switch" aria-label={t.eco} aria-pressed={passport.eco} onClick={() => update((p) => setEco(p, !p.eco))}><Leaf size={16} aria-hidden /> <span>{t.eco}</span></button><Link className="xp-link" to="/profile" aria-label={`Profil, ${totalXp(passport)} XP`}><Zap size={15} aria-hidden /> {totalXp(passport)} XP</Link></div>
+      <div className="header-actions"><button type="button" className="eco-switch" aria-label={t.eco} aria-pressed={passport.eco} onClick={() => update((p) => setEco(p, !p.eco))}><Leaf size={16} aria-hidden /> <span>{t.eco}</span></button><Link className="xp-link" to="/profile" aria-label={`Profil, ${totalXp(passport)} XP`}><Zap size={15} aria-hidden /> {totalXp(passport)} XP</Link><Link className="account-link" to={member ? '/profile' : '/login'} aria-label={member ? 'Mon compte' : 'Connexion'}>{member ? <img src={`/avatars/${passport.avatar}.svg`} alt="" width="18" height="18" /> : <UserRound size={16} aria-hidden />}<span>{member ? 'Mon compte' : 'Connexion'}</span></Link></div>
     </div></header>
     <main id="content" tabIndex={-1}>
       <Routes>
@@ -54,16 +59,17 @@ function Shell() {
         <Route path="/games/data-detective" element={<Detective />} />
         <Route path="/passport" element={<PassportPage />} />
         <Route path="/profile" element={<PassportPage settings />} />
+        <Route path="/login" element={<Account />} />
         <Route path="/earth-2046" element={<Earth />} />
         <Route path="/visit/:id" element={<Visit />} />
         <Route path="/about" element={<About />} />
         <Route path="/sources" element={<Sources />} />
-        <Route path="/jury" element={<Jury />} />
-        <Route path="/jury/:challenge" element={<Jury />} />
+        <Route path="/laboratoire" element={<Twin />} />
+        <Route path="/guide" element={<Guide />} />
         <Route path="*" element={<div className="wrap inner"><PageTitle title="Cette exposition est introuvable" /><Action to="/museum">Retour au musée</Action></div>} />
       </Routes>
     </main>
-    <footer className="site-footer"><div className="wrap footer-layout"><Brand /><p>Le musée des réussites humaines · Nuit de l’Info 2026</p><nav aria-label="Liens du musée"><Link to="/about">À propos</Link><Link to="/sources">Sources</Link><Link to="/earth-2046?lecture=1">Terre 2046</Link></nav></div></footer>
+    <footer className="site-footer"><div className="wrap footer-layout"><Brand /><p>Le musée des réussites humaines · Nuit de l’Info 2026</p><nav aria-label="Liens du musée"><Link to="/about">À propos</Link><Link to="/sources">Sources</Link><Link to="/earth-2046">Terre 2046</Link><CookieChoices /></nav></div></footer>
   </div>
 }
 

@@ -1,14 +1,14 @@
 import { z } from 'zod'
 
-const weights = { visit: 20, product: 30, quiz: 10, room: 100, mission: 10, detective: 50, game: 100, eco: 0 } as const
-const rewardKinds = ['visit', 'product', 'quiz', 'room', 'mission', 'detective', 'game', 'eco'] as const
+const weights = { visit: 20, product: 30, quiz: 10, room: 100, mission: 10, detective: 50, game: 100, eco: 0, read: 5 } as const
+const rewardKinds = ['visit', 'product', 'quiz', 'room', 'mission', 'detective', 'game', 'eco', 'read'] as const
 const rewardSchema = z.object({ type: z.enum(rewardKinds), id: z.string().regex(/^[a-z0-9:-]{1,64}$/) })
-const schema = z.object({
+export const passportSchema = z.object({
   version: z.literal(1), name: z.string().trim().min(1).max(30), avatar: z.enum(['solar', 'scientist', 'robot', 'traveler', 'architect', 'nature']),
   eco: z.boolean(), sound: z.boolean(), rewards: z.array(rewardSchema).max(250),
 })
 
-export type Passport = z.infer<typeof schema>
+export type Passport = z.infer<typeof passportSchema>
 export type Reward = z.infer<typeof rewardSchema>['type']
 export const passportKey = 'the-click-passport-v1'
 export const avatars = [
@@ -27,7 +27,7 @@ export function initialPassport(): Passport {
 
 export function parsePassport(raw: string | null): Passport {
   try {
-    const result = schema.parse(JSON.parse(raw ?? 'null'))
+    const result = passportSchema.parse(JSON.parse(raw ?? 'null'))
     result.rewards = [...new Map(result.rewards.map((reward) => [`${reward.type}:${reward.id}`, reward])).values()]
     if (!avatars.some(({ id, xp }) => id === result.avatar && totalXp(result) >= xp)) result.avatar = 'solar'
     return result
@@ -38,6 +38,13 @@ export function parsePassport(raw: string | null): Passport {
 
 export function hasReward(passport: Passport, type: Reward, id: string) {
   return passport.rewards.some((reward) => reward.type === type && reward.id === id)
+}
+
+export function readingProgress(passport: Passport, products: readonly { slug: string; timeline: readonly { year: number }[] }[]) {
+  const confirmed = new Set(passport.rewards.filter(({ type }) => type === 'read').map(({ id }) => id))
+  const all = products.flatMap(({ slug, timeline }) => timeline.map(({ year }) => `${slug}:${year}`))
+  const count = all.filter((id) => confirmed.has(id)).length
+  return { count, total: all.length, complete: all.length > 0 && count === all.length }
 }
 
 export function grant(passport: Passport, type: Reward, id: string): Passport {

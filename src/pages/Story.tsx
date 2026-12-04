@@ -3,6 +3,7 @@ import { animate, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Art } from '../components/Eco'
+import { Entrance } from '../components/Entrance'
 import { Action, AvatarPicker, EcoLabel } from '../components/UI'
 import { setEco } from '../lib/passport'
 import { usePassport } from '../state'
@@ -43,8 +44,9 @@ export function Story() {
     if (reduce || passport.eco) { setYear(2046); setScene(1) } else setTravel(true)
   }
   return <>
+    <Entrance disabled={passport.eco || Boolean(reduce)} />
     <section className={`hero scene-${scene}${travel ? ' travelling' : ''}`}>
-      <Art src="/images/portal.webp" alt="Illustration de 2046, une ville végétalisée au-delà d’un portail circulaire" className="hero-art" />
+      <Art src="/images/hero-gallery.webp" alt="Illustration de 2046, une ville végétalisée au-delà des portes du musée" className="hero-art" />
       <div className="hero-shade" />
       <div className="wrap hero-inner">
         {scene === 0 && <div className="hero-copy">

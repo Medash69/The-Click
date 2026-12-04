@@ -37,6 +37,7 @@ test('transferts EROOM sur huit routes', async ({ page, browser }) => {
   }
   await page.goto('/')
   await capture('/')
+  await expect(page.locator('.museum-entrance')).toHaveCount(0)
   await page.screenshot({ path: 'test-results/desktop-portal.png', fullPage: true })
   await page.getByRole('link', { name: 'Entrer directement' }).click()
   await capture('/museum')
@@ -48,10 +49,10 @@ test('transferts EROOM sur huit routes', async ({ page, browser }) => {
   await capture('/games/data-detective')
   await page.getByRole('link', { name: 'Passeport', exact: true }).click()
   await capture('/passport')
-  await page.getByRole('link', { name: 'Espace jury', exact: true }).click()
-  await capture('/jury')
-  await page.getByRole('link', { name: /EROOM Numérique/ }).click()
-  await capture('/jury/eroom')
+  await page.getByRole('link', { name: 'Le laboratoire', exact: true }).click()
+  await capture('/laboratoire')
+  await page.getByRole('link', { name: 'À propos', exact: true }).click()
+  await capture('/about')
   const evidence = { browser: `Chromium ${browser.version()}`, date: new Date().toISOString(), floor, pages }
   mkdirSync('test-results', { recursive: true })
   writeFileSync('test-results/eroom-browser.json', `${JSON.stringify(evidence, null, 2)}\n`)

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { existsSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { eras, goals, productSchema, products, roomSchema, rooms, years } from '../data/museum';
 
@@ -42,6 +42,22 @@ describe('museum catalog', () => {
     }
     for (const image of images) {
       expect(existsSync(new URL(`../public${image}`, import.meta.url)), image).toBe(true);
+    }
+  });
+
+  it('provides original product image paths and bounded gallery variants', () => {
+    expect(new Set(products.map(({ image }) => image)).size).toBe(18);
+    const gallery = [{ image: '/images/hero-gallery.webp', limit: 114688 }, ...products.map(({ image }) => ({ image, limit: 24576 }))];
+    for (const { image, limit } of gallery) {
+      expect(statSync(new URL(`../public${image}`, import.meta.url)).size + 400, image).toBeLessThanOrEqual(limit);
+      const low = image.replace(/\.webp$/, '-low.webp');
+      expect(statSync(new URL(`../public${low}`, import.meta.url)).size + 400, low).toBeLessThanOrEqual(6144);
+    }
+    const entries = products.flatMap(({ timeline }) => timeline);
+    expect(new Set(entries.map(({ image }) => image)).size).toBe(90);
+    for (const { image } of entries) {
+      expect(statSync(new URL(`../public${image}`, import.meta.url)).size + 400).toBeLessThanOrEqual(8704);
+      expect(statSync(new URL(`../public${image.replace('.webp', '-low.webp')}`, import.meta.url)).size + 400).toBeLessThanOrEqual(4096);
     }
   });
 
