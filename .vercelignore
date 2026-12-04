@@ -1,0 +1,11 @@
+.env
+.env.*
+.local/
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.sqlite*
+*.log
+vercel-recovery-codes-*.txt
