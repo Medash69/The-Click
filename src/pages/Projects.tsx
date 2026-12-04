@@ -20,6 +20,12 @@ const projects = [
     url: 'https://peaceful-squirrel-cfa9b9.netlify.app',
     accent: 'project-card calm',
   },
+  {
+    title: 'MIRAGE',
+    description: 'Un laboratoire interactif autour de la mobilité et de l’énergie solaire du futur.',
+    url: 'https://salmaa12372.github.io/MIRAGE/',
+    accent: 'project-card mirage',
+  },
 ]
 
 export function Projects() {
