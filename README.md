@@ -95,6 +95,14 @@ npm run test:e2e
 npm run test:green
 ```
 
+Si le port de test `4173` est occupé, choisir un autre port sans arrêter l’autre programme :
+
+```powershell
+$env:CLICK_TEST_PORT="4183"
+npm run test:e2e
+Remove-Item Env:CLICK_TEST_PORT
+```
+
 `npm run coverage` exécute les tests Vitest et produit le rapport dans `coverage/`. `npm run test:e2e` lance les parcours Playwright et démarre son serveur de test. Les mesures EROOM et la méthode sont documentées dans [`public/proofs/eroom.md`](public/proofs/eroom.md). Les contrôles GreenSkill sont dans [`reports/greenskill/report.md`](reports/greenskill/report.md).
 
 ## Structure du projet
